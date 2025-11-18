@@ -28,7 +28,7 @@ class Query extends Block
                 'pagination.items' => 'present|array',
                 'pagination.items.*.label' => 'required|string',
                 'pagination.items.*.url' => 'present|string',
-                'pagination.items.*.tags' => 'present|array|in:prev,next,current,hellip',
+                'pagination.items.*.tags' => 'present|array|in:prev,next,current,hellip,page',
             ]
         );
         $this->setData(
@@ -50,9 +50,9 @@ class Query extends Block
      */
     public function setQuery(array $data): array
     {
-        global $wp_query; // phpcs:ignore Squiz.NamingConventions.ValidVariableName.NotCamelCaps
+        if (is_archive() || is_home()) {
+            global $wp_query; // phpcs:ignore Squiz.NamingConventions.ValidVariableName.NotCamelCaps
 
-        if (is_archive() || is_home() || is_search()) {
             $data['query'] = $wp_query; // phpcs:ignore Squiz.NamingConventions.ValidVariableName.NotCamelCaps
         } else {
             $data['query'] = new \WP_Query(
@@ -93,15 +93,15 @@ class Query extends Block
                             ];
                         }
 
-                        if (preg_match('/<a[^>]*href=["\']([^"\']+)["\'][^>]*>(\d+)<\/a>/i', $item, $matches)) { // phpcs:ignore Generic.Files.LineLength.TooLong
+                        if (preg_match('/<a[^>]*href=["\']([^"\']+)["\'][^>]*>([\d,]+)<\/a>/i', $item, $matches)) { // phpcs:ignore Generic.Files.LineLength.TooLong
                             return [
                                 'label' => $matches[2],
                                 'url' => $matches[1],
-                                'tags' => [],
+                                'tags' => ['page'],
                             ];
                         }
 
-                        if (preg_match('/<span[^>]*aria-current=["\']page["\'][^>]*>(\d+)<\/span>/i', $item, $matches)) { // phpcs:ignore Generic.Files.LineLength.TooLong
+                        if (preg_match('/<span[^>]*aria-current=["\']page["\'][^>]*>([\d,]+)<\/span>/i', $item, $matches)) { // phpcs:ignore Generic.Files.LineLength.TooLong
                             return [
                                 'label' => $matches[1],
                                 'url' => '',
