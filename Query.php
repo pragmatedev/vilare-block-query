@@ -50,7 +50,7 @@ class Query extends Block
      */
     public function setQuery(array $data): array
     {
-        if (is_archive() || is_home()) {
+        if (is_archive() || is_home() || is_search()) {
             global $wp_query; // phpcs:ignore Squiz.NamingConventions.ValidVariableName.NotCamelCaps
 
             $data['query'] = $wp_query; // phpcs:ignore Squiz.NamingConventions.ValidVariableName.NotCamelCaps
