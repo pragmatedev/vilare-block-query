@@ -41,7 +41,7 @@
             @foreach ($pagination['items'] as $item)
                 @if (! empty($item['url']))
                     <a
-                        href="{{ $item['url'] }}"
+                        href="{!! esc_url($item['url']) !!}"
                         @class([
                             'block-query__page',
                             '-prev' => in_array('prev', $item['tags']),
