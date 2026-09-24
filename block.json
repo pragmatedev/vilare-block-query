@@ -1,0 +1,16 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "name": "acf/query",
+  "title": "Query",
+  "category": "common",
+  "keywords": ["vilare"],
+  "supports": {
+    "anchor": true,
+    "jsx": false
+  },
+  "style": "block-query-style",
+  "script": "block-query-script",
+  "acf": {
+    "mode": "preview"
+  }
+}
